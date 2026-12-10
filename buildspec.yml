@@ -9,7 +9,6 @@ phases:
   build:
     commands:
       - mkdir -p package
-      - pip install -r requirements.txt -t package/
       - cp app.py package/
       - cp requirements.txt package/
       - cp appspec.yml package/
