@@ -6,13 +6,10 @@ phases:
     runtime-versions:
       python: 3.11
 
-  build:
-    commands:
-      - echo "Building AWS HA application"
-      - python -m py_compile app.py
-      - echo "Build completed successfully"
-
-artifacts:
-  files:
-    - '**/*'
-  discard-paths: no
+build:
+  commands:
+    - pip install -r requirements.txt -t package/
+    - cp app.py package/
+    - cp requirements.txt package/
+    - cp appspec.yml package/
+    - cp -r scripts package/
