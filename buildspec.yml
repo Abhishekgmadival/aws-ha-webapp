@@ -6,10 +6,17 @@ phases:
     runtime-versions:
       python: 3.11
 
-build:
-  commands:
-    - pip install -r requirements.txt -t package/
-    - cp app.py package/
-    - cp requirements.txt package/
-    - cp appspec.yml package/
-    - cp -r scripts package/
+  build:
+    commands:
+      - mkdir -p package
+      - pip install -r requirements.txt -t package/
+      - cp app.py package/
+      - cp requirements.txt package/
+      - cp appspec.yml package/
+      - cp -r scripts package/
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: package
+  discard-paths: no
