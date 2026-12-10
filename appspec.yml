@@ -7,11 +7,6 @@ files:
     destination: /opt/aws-ha-webapp
 
 hooks:
-  ApplicationStop:
-    - location: scripts/stop.sh
-      timeout: 60
-      runas: root
-
   AfterInstall:
     - location: scripts/install.sh
       timeout: 300
